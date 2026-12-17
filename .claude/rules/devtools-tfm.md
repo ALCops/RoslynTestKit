@@ -37,7 +37,7 @@ All `Microsoft.Dynamics.Nav.CodeAnalysis*.dll` references use `SpecificVersion=F
 - The explicit `Build` step is disabled (`if: false`); `dotnet pack` builds implicitly.
 - Path filters include `src/**`, `**/*.csproj`, `.github/workflows/**` etc. but exclude `!**/*.md` — doc-only PRs do not trigger CI.
 - PR workflow skips draft PRs (`github.event.pull_request.draft == false`).
-- GitVersion 5.x with Mainline mode (`GitVersion.yml`). Tag format: `vX.Y.Z`. Prerelease detection: version string contains `-`.
+- GitVersion 7.0.x via `gittools/actions` v5 (`GitVersion.yml`: `GitHubFlow/v1`, main in `ContinuousDeployment` with the `Mainline` strategy, one patch bump per commit). Use `=semver: none` to keep the version; GitVersion 7 still bumps on `+semver: none`. Tag format: `vX.Y.Z`. Prerelease detection: version string contains `-`.
 - `dotnet-validate 0.0.1-preview.537` validates the nupkg in both workflows.
 
 ## Composite action: setup-bc-devtools
